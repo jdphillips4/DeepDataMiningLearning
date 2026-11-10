@@ -5,7 +5,7 @@ name: char_models
 base: ../02_char_transformer.yaml
 seeds: [1337, 42]
 common:
-  train.max_steps: 2000
+  train.max_steps: 1200 # changed from 2000 to 1200 to reduce runtime
   train.seq_len: 256
   train.batch_size: 32
 runs:

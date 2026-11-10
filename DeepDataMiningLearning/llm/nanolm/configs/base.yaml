@@ -1,7 +1,7 @@
 # Shared defaults for every nanolm experiment. Experiment files say `defaults: [base.yaml]`
 # and override only what differs. Every key is documented in nanolm/config.py.
 seed: 1337
-device: auto          # cuda > mps (Apple Silicon) > cpu
+device: cpu          # cuda > mps (Apple Silicon) > cpu
 precision: auto       # bf16 on CUDA, fp32 on MPS/CPU
 out_dir: outputs/nanolm
 data:
