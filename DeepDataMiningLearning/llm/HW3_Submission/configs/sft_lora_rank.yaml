@@ -1,0 +1,15 @@
+# HW3 task 3: SFT study, LoRA rank r in {4,16,64}, 2 seeds each (6 runs).
+#   python HW3_Submission/scripts/ft_sweep.py HW3_Submission/configs/sft_lora_rank.yaml
+# lora_alpha = 2r keeps the LoRA scale alpha/r = 2 constant, so ONLY the rank changes
+# (with the library default alpha=32 the scale would go 8 -> 2 -> 0.5 and confound rank with step size).
+# r16 is then identical to the tutorial reference run (P2_sft_alpaca: r=16, alpha=32).
+# Data selection is fixed (random.Random(0) in finetune.py); the seed changes LoRA init, dropout, batch order.
+name: sft_rank
+base: ../../nanolm/configs/part2/P2_sft_alpaca.yaml     # relative to this file once copied to llm/HW3_Submission/configs
+out_root: outputs/nanolm/hw3
+seeds: [1337, 42]
+common: {device: cpu, model.name: HuggingFaceTB/SmolLM2-135M}
+runs:
+  - {name: r4,  overrides: {model.lora_r: 4,  model.lora_alpha: 8}}
+  - {name: r16, overrides: {model.lora_r: 16, model.lora_alpha: 32}}
+  - {name: r64, overrides: {model.lora_r: 64, model.lora_alpha: 128}}

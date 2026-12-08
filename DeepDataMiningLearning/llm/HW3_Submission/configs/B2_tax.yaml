@@ -1,0 +1,21 @@
+# HW3 tasks 3-4: the "alignment tax". Same knowledge tasks / limits / seed as B2_hw3.yaml, so the
+# rows are directly comparable with SmolLM2-135M in hw3_base (identical questions: same limit and seed).
+# One adapter per setting (seed 1337).
+#   python -m nanolm.benchmarks run -c HW3_Submission/configs/B2_tax.yaml
+name: hw3_tax
+out_dir: outputs/nanolm/benchmarks
+batch_size: 8
+device: cpu
+models:
+  - {name: SmolLM2-135M+SFT-r4,   hf: HuggingFaceTB/SmolLM2-135M, dtype: float32, peft: outputs/nanolm/hw3/sft_rank/r4_s1337/adapter}
+  - {name: SmolLM2-135M+SFT-r16,  hf: HuggingFaceTB/SmolLM2-135M, dtype: float32, peft: outputs/nanolm/hw3/sft_rank/r16_s1337/adapter}
+  - {name: SmolLM2-135M+SFT-r64,  hf: HuggingFaceTB/SmolLM2-135M, dtype: float32, peft: outputs/nanolm/hw3/sft_rank/r64_s1337/adapter}
+  - {name: SmolLM2-135M-Instruct,         hf: HuggingFaceTB/SmolLM2-135M-Instruct, dtype: float32, chat: true}
+  - {name: SmolLM2-135M-Inst+DPO-b0.05,   hf: HuggingFaceTB/SmolLM2-135M-Instruct, dtype: float32, chat: true, peft: outputs/nanolm/hw3/dpo_beta/beta0.05_s1337/adapter}
+  - {name: SmolLM2-135M-Inst+DPO-b0.1,    hf: HuggingFaceTB/SmolLM2-135M-Instruct, dtype: float32, chat: true, peft: outputs/nanolm/hw3/dpo_beta/beta0.1_s1337/adapter}
+  - {name: SmolLM2-135M-Inst+DPO-b0.5,    hf: HuggingFaceTB/SmolLM2-135M-Instruct, dtype: float32, chat: true, peft: outputs/nanolm/hw3/dpo_beta/beta0.5_s1337/adapter}
+task_groups:
+  knowledge:
+    tasks: [arc_easy, arc_challenge, hellaswag, winogrande]
+    num_fewshot: 0
+    limit: 300

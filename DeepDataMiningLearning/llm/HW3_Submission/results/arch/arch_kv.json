@@ -1,0 +1,166 @@
+{
+ "Qwen/Qwen3.5-2B": {
+  "config_source": "hub",
+  "params": {
+   "embedding": 508559360,
+   "full attention": 88083456,
+   "linear attention (Gated DeltaNet)": 379112256,
+   "MLP": 905969664,
+   "norms": 100352,
+   "lm_head (untied)": 0,
+   "total": 1881825088,
+   "non-embedding": 1373265728
+  },
+  "kv": {
+   "4096": {
+    "n_full": 6,
+    "n_linear": 18,
+    "kv_bytes": 50331648,
+    "linear_state_bytes": 19537920,
+    "total_bytes": 69869568,
+    "if_all_layers_full_bytes": 201326592,
+    "kv_bytes_per_token": 12288
+   },
+   "32768": {
+    "n_full": 6,
+    "n_linear": 18,
+    "kv_bytes": 402653184,
+    "linear_state_bytes": 19537920,
+    "total_bytes": 422191104,
+    "if_all_layers_full_bytes": 1610612736,
+    "kv_bytes_per_token": 12288
+   },
+   "131072": {
+    "n_full": 6,
+    "n_linear": 18,
+    "kv_bytes": 1610612736,
+    "linear_state_bytes": 19537920,
+    "total_bytes": 1630150656,
+    "if_all_layers_full_bytes": 6442450944,
+    "kv_bytes_per_token": 12288
+   },
+   "262144": {
+    "n_full": 6,
+    "n_linear": 18,
+    "kv_bytes": 3221225472,
+    "linear_state_bytes": 19537920,
+    "total_bytes": 3240763392,
+    "if_all_layers_full_bytes": 12884901888,
+    "kv_bytes_per_token": 12288
+   }
+  },
+  "layer_types": [
+   "linear_attention",
+   "linear_attention",
+   "linear_attention",
+   "full_attention",
+   "linear_attention",
+   "linear_attention",
+   "linear_attention",
+   "full_attention",
+   "linear_attention",
+   "linear_attention",
+   "linear_attention",
+   "full_attention",
+   "linear_attention",
+   "linear_attention",
+   "linear_attention",
+   "full_attention",
+   "linear_attention",
+   "linear_attention",
+   "linear_attention",
+   "full_attention",
+   "linear_attention",
+   "linear_attention",
+   "linear_attention",
+   "full_attention"
+  ],
+  "head_dim": 256,
+  "kv_heads": 2,
+  "q_heads": 8
+ },
+ "Qwen/Qwen3-1.7B": {
+  "config_source": "hub",
+  "params": {
+   "embedding": 311164928,
+   "full attention": 352328704,
+   "linear attention (Gated DeltaNet)": 0,
+   "MLP": 1056964608,
+   "norms": 116736,
+   "lm_head (untied)": 0,
+   "total": 1720574976,
+   "non-embedding": 1409410048
+  },
+  "kv": {
+   "4096": {
+    "n_full": 28,
+    "n_linear": 0,
+    "kv_bytes": 469762048,
+    "linear_state_bytes": 0,
+    "total_bytes": 469762048,
+    "if_all_layers_full_bytes": 469762048,
+    "kv_bytes_per_token": 114688
+   },
+   "32768": {
+    "n_full": 28,
+    "n_linear": 0,
+    "kv_bytes": 3758096384,
+    "linear_state_bytes": 0,
+    "total_bytes": 3758096384,
+    "if_all_layers_full_bytes": 3758096384,
+    "kv_bytes_per_token": 114688
+   },
+   "131072": {
+    "n_full": 28,
+    "n_linear": 0,
+    "kv_bytes": 15032385536,
+    "linear_state_bytes": 0,
+    "total_bytes": 15032385536,
+    "if_all_layers_full_bytes": 15032385536,
+    "kv_bytes_per_token": 114688
+   },
+   "262144": {
+    "n_full": 28,
+    "n_linear": 0,
+    "kv_bytes": 30064771072,
+    "linear_state_bytes": 0,
+    "total_bytes": 30064771072,
+    "if_all_layers_full_bytes": 30064771072,
+    "kv_bytes_per_token": 114688
+   }
+  },
+  "layer_types": [
+   "full_attention",
+   "full_attention",
+   "full_attention",
+   "full_attention",
+   "full_attention",
+   "full_attention",
+   "full_attention",
+   "full_attention",
+   "full_attention",
+   "full_attention",
+   "full_attention",
+   "full_attention",
+   "full_attention",
+   "full_attention",
+   "full_attention",
+   "full_attention",
+   "full_attention",
+   "full_attention",
+   "full_attention",
+   "full_attention",
+   "full_attention",
+   "full_attention",
+   "full_attention",
+   "full_attention",
+   "full_attention",
+   "full_attention",
+   "full_attention",
+   "full_attention"
+  ],
+  "head_dim": 128,
+  "kv_heads": 8,
+  "q_heads": 16
+ }
+}

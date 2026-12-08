@@ -1,0 +1,23 @@
+# HW3 task 1: B2_laptop + my models. Run from DeepDataMiningLearning/llm:
+#   python -m nanolm.benchmarks run -c HW3_Submission/configs/B2_hw3.yaml
+#   python -m nanolm.benchmarks summary outputs/nanolm/benchmarks/hw3_base
+# limit = questions per task (per MMLU subject) -> SE = sqrt(p(1-p)/n), ~2.6 points at n=300, p=0.5.
+# winogrande added (2-way, chance 50%) because it is the classic "near chance for small models" task.
+name: hw3_base
+out_dir: outputs/nanolm/benchmarks
+batch_size: 8
+device: cpu
+models:
+  - {name: SmolLM2-135M,    hf: HuggingFaceTB/SmolLM2-135M, dtype: float32}
+  - {name: SmolLM2-360M,    hf: HuggingFaceTB/SmolLM2-360M, dtype: float32}
+  - {name: Qwen2.5-0.5B,    hf: Qwen/Qwen2.5-0.5B,          dtype: float32}
+  - {name: Qwen3-0.6B-Base, hf: Qwen/Qwen3-0.6B-Base,       dtype: float32}
+task_groups:
+  knowledge:
+    tasks: [arc_easy, arc_challenge, hellaswag, mmlu, winogrande]
+    num_fewshot: 0
+    limit: 300
+  math:
+    tasks: [gsm8k]
+    num_fewshot: 5
+    limit: 100

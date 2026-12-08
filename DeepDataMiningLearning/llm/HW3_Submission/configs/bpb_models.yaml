@@ -1,0 +1,13 @@
+# HW3 task 1: FineWeb bpb of each model (part2/P1_eval_bpb.yaml, same 200 val docs, 1024-token windows).
+#   python HW3_Submission/scripts/ft_sweep.py HW3_Submission/configs/bpb_models.yaml
+# eval_bpb is deterministic, so one "seed" is enough (a second seed would give the identical number).
+name: bpb
+base: ../../nanolm/configs/part2/P1_eval_bpb.yaml
+out_root: outputs/nanolm/hw3
+seeds: [1337]
+common: {device: cpu}
+runs:
+  - {name: SmolLM2-135M,    overrides: {model.name: HuggingFaceTB/SmolLM2-135M}}
+  - {name: SmolLM2-360M,    overrides: {model.name: HuggingFaceTB/SmolLM2-360M}}
+  - {name: Qwen2.5-0.5B,    overrides: {model.name: Qwen/Qwen2.5-0.5B}}
+  - {name: Qwen3-0.6B-Base, overrides: {model.name: Qwen/Qwen3-0.6B-Base}}

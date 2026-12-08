@@ -1,0 +1,13 @@
+# HW3 task 4: DPO beta in {0.05, 0.1, 0.5} on Qwen2.5-0.5B-Instruct, LoRA r=16, 2 seeds (6 runs).
+#   python HW3_Submission/scripts/ft_sweep.py HW3_Submission/configs/dpo_beta.yaml
+# Note: the logged reward margin is beta * (policy-vs-reference log-ratio difference), so it scales
+# with beta by construction; analyze_hw3.py also reports margin/beta to compare like with like.
+name: dpo_beta
+base: ../../nanolm/configs/part2/P3_dpo.yaml
+out_root: outputs/nanolm/hw3
+seeds: [1337, 42]
+common: {device: cpu, model.name: HuggingFaceTB/SmolLM2-135M-Instruct, train.steps: 50, train.max_time_sec: 5000}
+runs:
+  - {name: beta0.05, overrides: {train.dpo_beta: 0.05}}
+  - {name: beta0.1,  overrides: {train.dpo_beta: 0.1}}
+  - {name: beta0.5,  overrides: {train.dpo_beta: 0.5}}
