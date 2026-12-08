@@ -16,5 +16,4 @@ Sample descriptors (mean over prompts and seeds):
 | ('after', 'beta0.1')   |    72.4 |             1.2 |                  0.98 |
 | ('after', 'beta0.5')   |    72.6 |             1.2 |                  0.99 |
 | ('before', 'beta0.05') |    80.6 |             1.2 |                  0.94 |
-| ('before', 'beta0.1')  |    65.6 |             0.8 |                  1    |
 | ('before', 'beta0.5')  |    80.6 |             1.2 |                  0.94 |
